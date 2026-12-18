@@ -1,0 +1,11 @@
+[package]
+name = "jjh-proxy"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+flate2.workspace = true
+jjh-domain = { path = "../jjh-domain" }
+maxminddb.workspace = true
+serde.workspace = true
+serde_json.workspace = true

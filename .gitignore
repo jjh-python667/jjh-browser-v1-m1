@@ -1,0 +1,62 @@
+# Rust build outputs
+/target/
+**/target/
+**/*.rs.bk
+
+# Runtime data, GeoIP DBs, browser kernels, user profiles & backups (~1.4GB+)
+/data/
+/.jjh_browser_data/
+*.mmdb
+*.jjhbak
+*.xpi
+*.exe
+*.dll
+*.ttc
+*.ttf
+*.otf
+
+# Logs & temporary acceptance work directories
+*.log
+**/_*_tmp/
+**/_work/
+**/_v1_work/
+**/_v15_work/
+**/_v2_work/
+**/_acc_work/
+**/_runner_work/
+**/_runner_tmp/
+
+# Browser profile, cookie, token & SQLite state artifacts
+**/user-data/
+**/user_data/
+**/Cookies
+**/Cookies-journal
+**/Trust Tokens
+**/Trust Tokens-journal
+**/Local State
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.lock
+!Cargo.lock
+
+# Secrets, certificates & local environment overrides
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.cer
+*.crt
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.tmp
+*.bak

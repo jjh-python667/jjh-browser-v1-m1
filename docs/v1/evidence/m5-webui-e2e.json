@@ -1,0 +1,36 @@
+{
+  "ts_ms": 1795091286469,
+  "suite": "m5-webui-e2e",
+  "classification": "REAL",
+  "ok": true,
+  "app_exe": "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\target\\release\\jjh-app.exe",
+  "bind_host": "127.0.0.1",
+  "bound_port": 51386,
+  "auth_checks": {
+    "html_200_no_token_leak": true,
+    "unauth_401": 401,
+    "bad_token_401": 401,
+    "foreign_origin_403": 403
+  },
+  "started_browser_pids": [
+    57184,
+    39236
+  ],
+  "safe_delete_blocked_409": 409,
+  "batch_wm_close_results": [
+    {
+      "lock_released": true,
+      "ok": true,
+      "profile_id": "m5-ui-a",
+      "remaining": 0,
+      "wm_sent": 1
+    },
+    {
+      "lock_released": true,
+      "ok": true,
+      "profile_id": "m5-ui-b",
+      "remaining": 0,
+      "wm_sent": 1
+    }
+  ]
+}

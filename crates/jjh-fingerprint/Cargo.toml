@@ -1,0 +1,10 @@
+[package]
+name = "jjh-fingerprint"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+jjh-domain = { path = "../jjh-domain" }
+jjh-proxy = { path = "../jjh-proxy" }
+serde.workspace = true
+serde_json.workspace = true

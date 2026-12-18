@@ -1,0 +1,11 @@
+[package]
+name = "jjh-kernel"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+jjh-domain = { path = "../jjh-domain" }
+jjh-platform-win = { path = "../jjh-platform-win" }
+sha2.workspace = true
+serde.workspace = true
+serde_json.workspace = true

@@ -1,0 +1,38 @@
+﻿[
+    {
+        "pid":  40560,
+        "ppid":  49892,
+        "name":  "Antigravity.exe",
+        "executablePath":  "D:\\devtools\\Antigravity\\Antigravity.exe",
+        "userDataDir":  null,
+        "commandLine":  "\"D:\\devtools\\Antigravity\\Antigravity.exe\"",
+        "creationDate":  "2026-11-29T13:38:54.3382370+08:00"
+    },
+    {
+        "pid":  49008,
+        "ppid":  40560,
+        "name":  "Antigravity.exe",
+        "executablePath":  "D:\\devtools\\Antigravity\\Antigravity.exe",
+        "userDataDir":  "<USERPROFILE>\\AppData\\Roaming\\Antigravity",
+        "commandLine":  "\"D:\\devtools\\Antigravity\\Antigravity.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --user-data-dir=\"<USERPROFILE>\\AppData\\Roaming\\Antigravity\" --standard-schemes=plugin --secure-schemes=plugin --cors-schemes=plugin --fetch-schemes=plugin --service-worker-schemes=plugin --code-cache-schemes=plugin --field-trial-handle=1684,i,16904052168870891369,16897058434454412379,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,FedCm,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1688,i,6715621424175925783,12259933835876940752,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=1980 /prefetch:11",
+        "creationDate":  "2026-11-29T13:38:54.7197070+08:00"
+    },
+    {
+        "pid":  33808,
+        "ppid":  40560,
+        "name":  "Antigravity.exe",
+        "executablePath":  "D:\\devtools\\Antigravity\\Antigravity.exe",
+        "userDataDir":  "<USERPROFILE>\\AppData\\Roaming\\Antigravity",
+        "commandLine":  "\"D:\\devtools\\Antigravity\\Antigravity.exe\" --type=renderer --user-data-dir=\"<USERPROFILE>\\AppData\\Roaming\\Antigravity\" --standard-schemes=plugin --secure-schemes=plugin --cors-schemes=plugin --fetch-schemes=plugin --service-worker-schemes=plugin --code-cache-schemes=plugin --app-path=\"D:\\devtools\\Antigravity\\resources\\app.asar\" --enable-sandbox --remote-debugging-port=0 --disable-blink-features=AutomationControlled --video-capture-use-gpu-memory-buffer --lang=zh-CN --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=76350659142 --field-trial-handle=1684,i,16904052168870891369,16897058434454412379,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,FedCm,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1688,i,6715621424175925783,12259933835876940752,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2764 /prefetch:1",
+        "creationDate":  "2026-11-29T13:38:54.8138080+08:00"
+    },
+    {
+        "pid":  52368,
+        "ppid":  40560,
+        "name":  "Antigravity.exe",
+        "executablePath":  "D:\\devtools\\Antigravity\\Antigravity.exe",
+        "userDataDir":  "<USERPROFILE>\\AppData\\Roaming\\Antigravity",
+        "commandLine":  "\"D:\\devtools\\Antigravity\\Antigravity.exe\" --type=gpu-process --user-data-dir=\"<USERPROFILE>\\AppData\\Roaming\\Antigravity\" --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAADAAAAAEAAAAAAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --use-gl=angle --use-angle=d3d11-warp-webgl --field-trial-handle=1684,i,16904052168870891369,16897058434454412379,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,FedCm,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1688,i,6715621424175925783,12259933835876940752,4 --trace-process-track-uuid=3190708991934122588 --mojo-platform-channel-handle=1680 /prefetch:2",
+        "creationDate":  "2026-11-29T13:38:57.2209850+08:00"
+    }
+]

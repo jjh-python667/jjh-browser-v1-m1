@@ -1,0 +1,9 @@
+[package]
+name = "jjh-sync"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+jjh-domain = { path = "../jjh-domain" }
+serde.workspace = true
+windows-sys.workspace = true

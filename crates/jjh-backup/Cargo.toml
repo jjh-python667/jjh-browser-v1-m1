@@ -1,0 +1,15 @@
+[package]
+name = "jjh-backup"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+aes-gcm.workspace = true
+argon2.workspace = true
+jjh-domain = { path = "../jjh-domain" }
+jjh-fingerprint = { path = "../jjh-fingerprint" }
+jjh-profile = { path = "../jjh-profile" }
+jjh-proxy = { path = "../jjh-proxy" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true

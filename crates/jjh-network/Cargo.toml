@@ -1,0 +1,7 @@
+[package]
+name = "jjh-network"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+jjh-domain = { path = "../jjh-domain" }

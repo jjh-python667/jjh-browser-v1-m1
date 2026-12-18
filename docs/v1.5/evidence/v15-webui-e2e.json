@@ -1,0 +1,45 @@
+{
+  "ts_ms": 1795075377659,
+  "suite": "v1.5-webui-e2e",
+  "classification": "REAL",
+  "ok": true,
+  "app_exe": "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\target\\release\\jjh-app.exe",
+  "hardware_template_count": 54,
+  "geoip_sample": {
+    "accept_languages": "ja-JP,ja;q=0.9,en-US;q=0.8",
+    "city": "Chiyoda City",
+    "country_code": "JP",
+    "country_name": "Japan",
+    "ip": "133.242.0.1",
+    "latitude": 35.694,
+    "locale": "ja-JP",
+    "longitude": 139.754,
+    "mmdb_path": "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\docs\\v1.5\\evidence\\_v15_webui_tmp\\data1\\geoip\\dbip-city-lite.mmdb",
+    "source": "max_mind_mmdb",
+    "timezone_id": "Asia/Tokyo"
+  },
+  "fp_preview_aligned_locale": "ja-JP",
+  "fp_preview_template_id": "NVIDIA-RTX4090-4K",
+  "sync_started_master_hwnd": 4130370,
+  "sync_started_follower_hwnds": [
+    19662708
+  ],
+  "sync_stop_reason": "e2e_panic_stop",
+  "cookie_probe": {
+    "cipher_prefixes": [
+      "v10"
+    ],
+    "classification": "REAL",
+    "cookies_db_exists": true,
+    "detail": "Chromium v10 DPAPI AES-256-GCM \u53cc\u5411\u514d\u767b\u52a0\u89e3\u5bc6\u5c31\u7eea (meta.version=24, rows=1)",
+    "dpapi_key_unprotect_ok": true,
+    "has_app_bound_key": false,
+    "has_dpapi_encrypted_key": true,
+    "local_state_exists": true,
+    "meta_version": 24,
+    "sqlite_row_count": 1
+  },
+  "backup_sha256": "1113062d1332002e9aac340e9669b2f6dec9bf21101784f31d27ae925d1fa461",
+  "backup_wrong_pass_http_status": 401,
+  "backup_restored_cookies_total": 1
+}

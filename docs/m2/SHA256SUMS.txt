@@ -1,0 +1,11 @@
+69cc8fcdb1414650a96efdc067dcb807f87d0079562244ed30353ac31c97b209  docs/m2/evidence/build.log
+07df78d55a784a18bcd05822e8b326041b849148b77a48552be1b12e00d121f6  docs/m2/evidence/cargo-test.log
+dd279a38e3f413e3b136f2270ffa5ec1bfbc933b638360a89e63213aae3d5b0f  docs/m2/evidence/clippy.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  docs/m2/evidence/fmt-check.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  docs/m2/evidence/fmt.log
+4489338e71aba7e2316f85531f51c5e40f104602f2dd6e2a05abd05f6515f34e  docs/m2/evidence/m1-regression-stdout.log
+2bd6615eb683220603342b8248519e7f7a200666cb022ad0bb924ba1b64ae5f4  docs/m2/evidence/m1-regression.log
+08ade88c9d7f2d67d6e96e4b0e7f86ececb8e89f0836c57297b3b78ad2a4e117  docs/m2/evidence/m2-proxy-stdout.log
+6247be7ba5044de4c8f35abb97857b4576d0346b90464622477b6ccb587c2e18  docs/m2/evidence/m2-proxy.log
+f730c921cf72d77455dff833f1073c2c556b6106a4b9e2b4f29aabf204615416  docs/m2/evidence/new-chat-7-accept-verify.log
+79d6abafd16804f075d99742a856ef0b5490cfb0045bc607c8bec0284d470d2e  docs/m2/M2-Report.md

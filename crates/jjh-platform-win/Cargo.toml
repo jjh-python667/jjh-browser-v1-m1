@@ -1,0 +1,8 @@
+[package]
+name = "jjh-platform-win"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+jjh-domain = { path = "../jjh-domain" }
+windows-sys.workspace = true

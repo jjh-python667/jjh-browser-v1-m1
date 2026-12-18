@@ -1,0 +1,5 @@
+﻿PROTECTED | D:\Codex\Workspace\jjh-builds-platform-v261 | file_count=270
+PROTECTED | D:\Codex\Workspace\2026-11-18\new-chat-7\work\jjh-builds-platform | SHA256SUMS.txt=78A94EC61F2BFAAF0509A267EAACE5DF73579B491E07749B92B976C6458364CE
+PROTECTED | D:\Codex\Workspace\2026-11-18\new-chat-7-accept\work\jjh-builds-platform | SHA256SUMS.txt=19F871A25E2A5E722AFB84FF2821CFAFAA06D8C244AA5F02632E570DC401F78F
+PROTECTED | <USERPROFILE>\.gemini\antigravity\scratch\jjh-builds-v40-antigravity-integration | SHA256SUMS.txt=92432A26CE43821192AE489029F0EEB8A62D65DC3A1138A56D2EFF66BBE8C828
+PROTECTED | D:\Codex\Workspace\jjh-builds-research-20261117 | file_count=7

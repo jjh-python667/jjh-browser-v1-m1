@@ -1,0 +1,12 @@
+9b7e381e762f2eb2b5eec43aec176c60b8245aaa009f3331fe17efaf9585abff  docs/m3/evidence/build.log
+d1c61b2bf48ed9d94d46456e5d03268ffb476c93a2257649555ecbcdfed1080f  docs/m3/evidence/cargo-test.log
+63b3dc2bd1605ff2c6253c39837ffd6cafee45261e41e57bc02b87851fa61dec  docs/m3/evidence/clippy.log
+10b4d035a6a7e157121b9f586532fc33d56dd5fd8d80cb18b1421a7323426cf1  docs/m3/evidence/edge-capability-probe.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  docs/m3/evidence/fmt-check.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  docs/m3/evidence/fmt.log
+1c56561a911f9b1ae56fdd8c99a5bffc95fc03af5fff18138938eea542a043a9  docs/m3/evidence/m1-m2-regression-stdout.log
+378dfb6ab44ebfe16c8648c4996907aea904c50b30e7f91e15c5cfb8b29a243b  docs/m3/evidence/m1-m2-regression.log
+846dd599ffd5f5716b239a1ec955d195c885836460074190295a1c3c2944b258  docs/m3/evidence/m3-fingerprint-stdout.log
+ff8079744d4036fb28ffe061c8f88574b3d43e2a1b0be557793408f9c27c19cc  docs/m3/evidence/m3-fingerprint.log
+f730c921cf72d77455dff833f1073c2c556b6106a4b9e2b4f29aabf204615416  docs/m3/evidence/new-chat-7-accept-verify.log
+97c7288c65046cbb6dfb941e29bb0667d374c04229f8d05feda429310cfe9d5f  docs/m3/M3-Report.md

@@ -1,0 +1,83 @@
+{
+    "result":  "PASS",
+    "caveats":  [
+                    "All three instances (host, A, B) logged: Failed to start host bridge server: listen UNKNOWN: unknown error 127.0.0.1. This is not the known process_singleton_win.cc:318 0x20 failure. Independent process trees and distinct user-data-dir lockfiles were still observed."
+                ],
+    "observedAt":  "2026-11-29 13:43:36 Asia/Shanghai (UTC+8)",
+    "machine":  "<REDACTED_HOST>",
+    "machineId":  "<REDACTED_MACHINE_GUID>",
+    "exe":  "D:\\devtools\\Antigravity\\Antigravity.exe",
+    "testRoot":  "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\data\\host-dualopen-20261129",
+    "allowRoot":  {
+                      "added":  false,
+                      "reason":  "Grok Bot local-exec has a single root (process env SAND_LOCAL_EXEC_ROOT, else SAND_AGENT_PROJECT_DIR, else user homedir). Settings -\u003e Computer -\u003e local-execution is the always/ask/never tool-permission dropdown, already always. There is no official multi-root allow list. Retargeting the single root to D:\\Codex\\Workspace\\jjh-browser-v1-m1 would lock Read/file tools out of <USERPROFILE>, so it was not changed.",
+                      "verification":  {
+                                           "readOnTargetTree":  "REFUSED: Path is outside the allowed local-exec root and was refused: D:\\Codex\\Workspace\\jjh-browser-v1-m1\\README.md",
+                                           "shellOnTargetTree":  "OK: Test-Path, Get-ChildItem, Get-Content succeeded",
+                                           "defaultRoot":  "<USERPROFILE> (homedir fallback; SAND_LOCAL_EXEC_ROOT and SAND_AGENT_PROJECT_DIR unset in User/Machine/this process)",
+                                           "localToolPermission":  "always (<USERPROFILE>\\.grokbot\\settings.json)"
+                                       }
+                  },
+    "host":  {
+                 "alreadyOpenAtScriptBaseline":  true,
+                 "startedByThisTaskAt":  "2026-11-29 13:38:54 Asia/Shanghai (UTC+8)",
+                 "launchMethod":  "ProcessStartInfo UseShellExecute=false; env=Machine+User only; no --user-data-dir (default profile <USERPROFILE>\\AppData\\Roaming\\Antigravity); no ANTIGRAVITY_* injected",
+                 "rootPid":  40560,
+                 "pidsAtOpen":  [
+                                    40560,
+                                    49008,
+                                    33808,
+                                    52368
+                                ],
+                 "pidsAfterAB":  [
+                                     40560,
+                                     49008,
+                                     33808,
+                                     52368
+                                 ],
+                 "hostPidsKept":  true,
+                 "userDataDir":  "<USERPROFILE>\\AppData\\Roaming\\Antigravity",
+                 "childrenUserDataDir":  "<USERPROFILE>\\AppData\\Roaming\\Antigravity",
+                 "lockfileMtime":  "2026-11-29 13:38:54",
+                 "appStorageMtimeUnchanged":  "2026-11-28 20:31:17",
+                 "zeroX20":  false,
+                 "hostBridgeListenError":  true
+             },
+    "A":  {
+              "launchMethod":  "ProcessStartInfo UseShellExecute=false; env=Machine+User; stripped ANTIGRAVITY_* and CHROME_DEVTOOLS_MCP_JS; set ANTIGRAVITY_APP_DATA_DIR to dedicated gemini-data; quoted --user-data-dir= and --extensions-dir=; --no-first-run --new-window",
+              "startedAt":  "2026-11-29 13:39:26 Asia/Shanghai (UTC+8)",
+              "rootPid":  38572,
+              "observedPids":  [
+                                   38572,
+                                   50272,
+                                   46252,
+                                   50748
+                               ],
+              "userDataDir":  "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\data\\host-dualopen-20261129\\A\\user-data",
+              "extensionsDir":  "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\data\\host-dualopen-20261129\\A\\extensions",
+              "geminiDataDir":  "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\data\\host-dualopen-20261129\\A\\gemini-data",
+              "arguments":  "--user-data-dir=\"D:\\Codex\\Workspace\\jjh-browser-v1-m1\\data\\host-dualopen-20261129\\A\\user-data\" --extensions-dir=\"D:\\Codex\\Workspace\\jjh-browser-v1-m1\\data\\host-dualopen-20261129\\A\\extensions\" --no-first-run --new-window",
+              "landedOnHost":  false,
+              "zeroX20":  false,
+              "isolated":  true
+          },
+    "B":  {
+              "launchMethod":  "ProcessStartInfo UseShellExecute=false; env=Machine+User; stripped ANTIGRAVITY_* and CHROME_DEVTOOLS_MCP_JS; set ANTIGRAVITY_APP_DATA_DIR to dedicated gemini-data; quoted --user-data-dir= and --extensions-dir=; --no-first-run --new-window",
+              "startedAt":  "2026-11-29 13:39:26 Asia/Shanghai (UTC+8)",
+              "rootPid":  50352,
+              "observedPids":  [
+                                   50352,
+                                   38880,
+                                   43664,
+                                   47792
+                               ],
+              "userDataDir":  "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\data\\host-dualopen-20261129\\B\\user-data",
+              "extensionsDir":  "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\data\\host-dualopen-20261129\\B\\extensions",
+              "geminiDataDir":  "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\data\\host-dualopen-20261129\\B\\gemini-data",
+              "arguments":  "--user-data-dir=\"D:\\Codex\\Workspace\\jjh-browser-v1-m1\\data\\host-dualopen-20261129\\B\\user-data\" --extensions-dir=\"D:\\Codex\\Workspace\\jjh-browser-v1-m1\\data\\host-dualopen-20261129\\B\\extensions\" --no-first-run --new-window",
+              "landedOnHost":  false,
+              "zeroX20":  false,
+              "isolated":  true
+          },
+    "liveSnapshot":  "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\data\\host-dualopen-20261129\\evidence\\manual-live-snapshot.txt"
+}

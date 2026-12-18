@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JJH Browser · 一键多号隔离助手 — 专属浏览器 + 专属 Antigravity</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --border: #dfe5ef;
+      --text: #0f172a;
+      --muted: #5b687d;
+      --primary: #1a5cff;
+      --primary-hover: #1046d6;
+      --ok: #117a46;
+      --ok-bg: #e7f6ee;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --mono: "Cascadia Code", "Consolas", monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f8fafc;
+      padding: 14px 24px; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; border-bottom: 1px solid #334155;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: 0.2px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+    .badge-dark { background: rgba(255,255,255,0.1); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.18); }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .badge-neutral { background: #eef2f6; color: #475569; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: currentColor; }
+    main { max-width: 1280px; margin: 18px auto; padding: 0 20px 56px; }
+    .hero-bar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 20px; margin-bottom: 16px; display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .hero-copy h2 { margin: 0 0 4px; font-size: 16px; }
+    .hero-copy p { margin: 0; color: var(--muted); font-size: 13px; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button {
+      border: 1px solid #cbd5e1; background: #fff; color: var(--text); border-radius: 8px;
+      padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { background: #f1f5f9; }
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
+    button.btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    button.btn-primary:hover { background: var(--primary-hover); }
+    button.btn-ok { background: #12804a; border-color: #12804a; color: #fff; }
+    button.btn-ok:hover { background: #0e663b; }
+    button.btn-danger { background: #fff; border-color: #fca5a5; color: var(--danger); }
+    button.btn-danger:hover { background: #fef2f2; }
+    button.btn-panic { background: #dc2626; border-color: #dc2626; color: #fff; }
+    button.btn-panic:hover { background: #b91c1c; }
+    button.btn-lg { padding: 10px 18px; font-size: 14px; }
+    button.btn-sm { padding: 4px 10px; font-size: 12px; font-weight: 500; }
+    input[type="text"], input[type="number"], input[type="password"], select, textarea {
+      border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 11px; font-size: 13px;
+      background: #fff; color: var(--text); outline: none; width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 14px; }
+    .acct-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .acct-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .acct-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .acct-sub { font-size: 12px; color: var(--muted); margin-top: 2px; word-break: break-all; }
+    .lights { display: flex; gap: 6px; flex-wrap: wrap; }
+    .main-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .main-btns .span-2 { grid-column: 1 / -1; }
+    .sub-btns { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 6px; border-top: 1px dashed #e2e8f0; align-items: center; }
+    .empty-state {
+      background: var(--surface); border: 1px dashed #cbd5e1; border-radius: 12px;
+      padding: 40px 20px; text-align: center; color: var(--muted);
+    }
+    .adv-panel {
+      margin-top: 18px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; display: none;
+    }
+    .adv-panel.open { display: block; }
+    .adv-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .adv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .adv-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; }
+    .adv-box h4 { margin: 0 0 8px; font-size: 13px; }
+    .mono { font-family: var(--mono); font-size: 12px; }
+    .modal-backdrop, .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.48); display: none; z-index: 40;
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open, .drawer-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; width: 560px; max-width: 96vw; max-height: 92vh; overflow-y: auto;
+      border-radius: 12px; padding: 20px; box-shadow: 0 12px 36px rgba(15, 23, 42, 0.25);
+    }
+    .modal h3 { margin: 0 0 12px; font-size: 16px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+    .row-2 { display: flex; gap: 8px; align-items: center; }
+    .msg-box { padding: 8px 10px; border-radius: 8px; font-size: 12px; margin-top: 8px; white-space: pre-wrap; }
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; background: #0f172a; color: #fff;
+      padding: 10px 16px; border-radius: 8px; font-size: 13px; display: none; z-index: 80;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.3); max-width: 440px;
+    }
+    .toast.err { background: #991b1b; }
+    details { border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; background: #f8fafc; margin-top: 8px; }
+    summary { cursor: pointer; font-size: 12px; font-weight: 600; color: #334155; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>JJH 一键多号隔离助手</h1>
+      <span class="badge badge-dark" id="hdr-ag-badge">Antigravity 探测中...</span>
+      <span class="badge badge-dark" id="hdr-active-badge">运行中工作组：0</span>
+    </div>
+    <div class="hero-actions">
+      <button class="btn-primary btn-lg" onclick="openQuickCreateModal()">+ 新建账号工作组</button>
+      <button onclick="toggleAdvPanel()">高级设置与诊断</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-bar">
+      <div class="hero-copy">
+        <h2>一账号一隔离：专属浏览器 + 专属 Antigravity 共享同一条独享代理</h2>
+        <p>① 点「新建账号工作组」填名字并粘贴代理 → ② 点「一键启动工作组」同时双开 → ③ 如需登录点「粘贴授权链接登录」直接打开</p>
+      </div>
+      <div class="hero-actions" style="min-width:260px;">
+        <input type="text" id="search-input" placeholder="搜索账号名 / 备注..." style="width:220px;" oninput="loadProfiles()" />
+        <button onclick="loadProfiles()">刷新状态</button>
+      </div>
+    </div>
+
+    <div id="cards-container" class="cards-grid"></div>
+
+    <!-- Collapsible Advanced Settings & V1/V1.5/V2 Diagnostics Panel -->
+    <section id="adv-panel" class="adv-panel">
+      <div class="adv-toolbar">
+        <strong>高级设置与专业诊断（V1 / V1.5 / V2 全能力）</strong>
+        <select id="group-filter" style="width:160px;" onchange="loadProfiles()"><option value="">全部分组</option></select>
+        <label style="font-size:12px;display:flex;align-items:center;gap:4px;">
+          <input type="checkbox" id="show-archived" onchange="loadProfiles()" /> 显示已归档
+        </label>
+        <button onclick="openBackupModal()">加密备份 / 迁移 (.jjhbak)</button>
+        <button onclick="openAddonModal()">管理扩展 (.xpi)</button>
+        <button onclick="recoverAll()">异常锁恢复</button>
+        <button onclick="refreshDiagnostics()">刷新底层诊断</button>
+      </div>
+      <div class="adv-grid">
+        <div class="adv-box">
+          <h4>Antigravity 客户端自动发现与路径覆盖</h4>
+          <div id="ag-detail-box" class="mono" style="color:var(--muted);margin-bottom:8px;">加载中...</div>
+          <div class="row-2">
+            <input type="text" id="ag-custom-path" placeholder="可选：手动指定 Antigravity.exe 路径" />
+            <button onclick="verifyCustomAntigravity()">校验并应用</button>
+          </div>
+          <div id="ag-verify-msg" class="msg-box" style="display:none;"></div>
+        </div>
+        <div class="adv-box">
+          <h4>内核与窗口同步控制</h4>
+          <div id="kernel-detail-box" class="mono" style="color:var(--muted);margin-bottom:8px;">加载中...</div>
+          <div class="row-2">
+            <select id="sync-master" style="width:180px;"></select>
+            <button class="btn-ok btn-sm" onclick="startSyncFromAdv()">开启窗口群控同步</button>
+            <button class="btn-danger btn-sm" onclick="stopSync()">停止同步</button>
+          </div>
+        </div>
+        <div class="adv-box">
+          <h4>底层运行与安全诊断日志</h4>
+          <pre id="diag-pre" class="mono" style="margin:0;max-height:140px;overflow:auto;background:#fff;padding:8px;border-radius:6px;border:1px solid #e2e8f0;"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 2-Field Foolproof Create / Edit Modal -->
+  <div class="modal-backdrop" id="create-bg">
+    <div class="modal">
+      <h3 id="modal-title">新建账号工作组</h3>
+      <input type="hidden" id="edit-id" />
+      <div class="field">
+        <label>1. 账号名称（必填）</label>
+        <input type="text" id="f-name" placeholder="例如：Google 主号 01" />
+      </div>
+      <div class="field">
+        <label>2. 一行粘贴代理（支持 ip:port:user:pass / user:pass@ip:port / http:// / socks5://，留空则直连）</label>
+        <div class="row-2">
+          <input type="text" id="f-proxy-line" placeholder="例如：http://user:pass@1.2.3.4:8080 或 1.2.3.4:8080:user:pass" />
+          <button type="button" class="btn-ok" onclick="parseAndTestProxyLine()">点我测代理</button>
+        </div>
+        <div id="proxy-test-msg" class="msg-box" style="display:none;"></div>
+      </div>
+      <div class="field">
+        <label>可选：专属工作目录（打开 Antigravity 时自动定位到该目录）</label>
+        <input type="text" id="f-workspace" placeholder="例如：D:\Workspaces\acct01（可留空）" />
+      </div>
+      <details id="adv-form-details">
+        <summary>展开高级选项（浏览器内核 / 备注 / 启动页 / 分组 / 指纹模板）</summary>
+        <div class="field" style="margin-top:10px;">
+          <label>备注</label>
+          <input type="text" id="f-notes" placeholder="例如：美区住宅代理" />
+        </div>
+        <div class="row-2">
+          <div class="field" style="flex:1;">
+            <label>分组</label>
+            <input type="text" id="f-group" value="默认分组" />
+          </div>
+          <div class="field" style="flex:1;">
+            <label>浏览器内核</label>
+            <select id="f-kernel">
+              <option value="edge-compat">Edge 兼容内核（系统稳定默认）</option>
+              <option value="camoufox-v2">Camoufox V2 C++ 深度反检测</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field" style="flex:1;">
+            <label>浏览器启动页</label>
+            <input type="text" id="f-url" value="about:blank" />
+          </div>
+          <div class="field" style="flex:1;">
+            <label>硬件指纹预设</label>
+            <select id="f-preset"></select>
+          </div>
+        </div>
+        <label style="font-size:12px;display:flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="f-autogeo" checked /> 按代理出口 IP 自动对齐时区与语言
+        </label>
+      </details>
+      <div id="save-err-msg" class="msg-box badge-danger" style="display:none;"></div>
+      <div class="row-2" style="justify-content:flex-end;margin-top:16px;">
+        <button onclick="closeCreateModal()">取消</button>
+        <button class="btn-primary" onclick="saveQuickProfile()">保存账号工作组</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paste OAuth URL Modal -->
+  <div class="modal-backdrop" id="oauth-bg">
+    <div class="modal">
+      <h3 id="oauth-title">粘贴授权链接登录</h3>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">
+        请从 Antigravity 登录弹窗复制浏览器授权 URL（以 https:// 开头），粘贴到下方后点击按钮，将在该账号的专属代理浏览器中直接打开。
+      </p>
+      <div class="field">
+        <label>Google / OAuth 授权链接</label>
+        <textarea id="oauth-url-input" rows="3" class="mono" placeholder="https://accounts.google.com/o/oauth2/v2/auth?..."></textarea>
+      </div>
+      <div id="oauth-msg" class="msg-box" style="display:none;"></div>
+      <div class="row-2" style="justify-content:flex-end;margin-top:14px;">
+        <button type="button" onclick="pasteFromClipboard()">读取剪贴板</button>
+        <button type="button" onclick="closeOAuthModal()">关闭</button>
+        <button type="button" class="btn-primary" onclick="submitOpenUrl()">在专属浏览器中打开并登录</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cookie Modal -->
+  <div class="modal-backdrop" id="cookie-bg">
+    <div class="modal">
+      <h3 id="cookie-title">Cookie 导入 / 导出</h3>
+      <div id="cookie-probe-box" class="msg-box badge-neutral" style="display:block;margin-bottom:10px;"></div>
+      <div class="field">
+        <label>格式</label>
+        <select id="cookie-fmt"><option value="json">JSON</option><option value="netscape">Netscape</option></select>
+      </div>
+      <textarea id="cookie-text" rows="8" class="mono"></textarea>
+      <div class="row-2" style="justify-content:flex-end;margin-top:12px;">
+        <button onclick="doExportCookies()">导出</button>
+        <button class="btn-primary" onclick="doImportCookies()">加密导入</button>
+        <button onclick="closeCookieModal()">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup Modal -->
+  <div class="modal-backdrop" id="backup-bg">
+    <div class="modal">
+      <h3>加密备份与跨机迁移 (.jjhbak)</h3>
+      <div class="field">
+        <label>备份密码（Argon2id + AES-256-GCM）</label>
+        <input type="password" id="bak-pass" placeholder="至少 6 位" />
+      </div>
+      <div class="row-2">
+        <button class="btn-primary" onclick="doExportBackup()">导出全部环境 (.jjhbak)</button>
+        <input type="file" id="bak-file" accept=".jjhbak" />
+        <button onclick="doImportBackup()">导入恢复</button>
+      </div>
+      <div id="bak-msg" class="msg-box" style="display:none;"></div>
+      <div class="row-2" style="justify-content:flex-end;margin-top:14px;">
+        <button onclick="closeBackupModal()">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Addon Modal -->
+  <div class="modal-backdrop" id="addon-bg">
+    <div class="modal">
+      <h3>离线扩展管理 (.xpi — Camoufox V2)</h3>
+      <div class="row-2" style="margin-bottom:10px;">
+        <input type="file" id="addon-file" accept=".xpi" />
+        <button class="btn-primary" onclick="uploadAddon()">上传安装</button>
+      </div>
+      <div id="addon-list" class="mono"></div>
+      <div class="row-2" style="justify-content:flex-end;margin-top:14px;">
+        <button onclick="closeAddonModal()">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const TOKEN = (() => {
+      const m = location.hash.match(/token=([^&]+)/);
+      if (m) {
+        sessionStorage.setItem("jjh_tok", m[1]);
+        history.replaceState(null, "", location.pathname + location.search);
+        return m[1];
+      }
+      return sessionStorage.getItem("jjh_tok") || "";
+    })();
+
+    let PROFILES = [];
+    let WORKSPACES = {};
+    let PARSED_PROXY = null;
+    let OAUTH_PROFILE_ID = "";
+    let COOKIE_PROFILE_ID = "";
+
+    async function api(path, opts = {}) {
+      const res = await fetch(path, {
+        ...opts,
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + TOKEN,
+          ...(opts.headers || {})
+        }
+      });
+      const data = await res.json().catch(() => ({ ok: false, message: "响应解析失败" }));
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.message || ("HTTP " + res.status));
+      }
+      return data;
+    }
+
+    function toast(msg, isErr = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast" + (isErr ? " err" : "");
+      el.style.display = "block";
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { el.style.display = "none"; }, 3800);
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    async function loadProfiles() {
+      const q = document.getElementById("search-input").value.trim();
+      const g = document.getElementById("group-filter").value;
+      const arch = document.getElementById("show-archived").checked;
+      const qs = new URLSearchParams();
+      if (q) qs.set("q", q);
+      if (g) qs.set("group", g);
+      if (arch) qs.set("archived", "true");
+      try {
+        const data = await api("/api/profiles?" + qs.toString());
+        PROFILES = data.profiles || [];
+        WORKSPACES = data.workspaces || {};
+        renderHeader(data);
+        renderCards();
+        populateSelects(data);
+      } catch (e) {
+        toast("加载列表失败：" + e.message, true);
+      }
+    }
+
+    function renderHeader(data) {
+      const ag = data.antigravity_status || {};
+      const agEl = document.getElementById("hdr-ag-badge");
+      if (ag.installed && ag.trust_verified) {
+        agEl.textContent = `Antigravity 已就绪 (${ag.version || "已探测"})`;
+        agEl.className = "badge badge-ok";
+      } else {
+        agEl.textContent = "Antigravity 未发现（点高级设置指定）";
+        agEl.className = "badge badge-warn";
+      }
+      const runningWs = Object.values(WORKSPACES).filter(w => w.browser_running || w.antigravity_running).length;
+      document.getElementById("hdr-active-badge").textContent = `运行中工作组：${runningWs}`;
+      document.getElementById("ag-detail-box").textContent = JSON.stringify(ag, null, 2);
+    }
+
+    function populateSelects(data) {
+      const gf = document.getElementById("group-filter");
+      const curG = gf.value;
+      gf.innerHTML = `<option value="">全部分组</option>` + (data.groups || []).map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+      gf.value = curG;
+
+      const ps = document.getElementById("f-preset");
+      if (ps.options.length === 0) {
+        ps.innerHTML = (data.presets || []).map(p => `<option value="${p.index}">${esc(p.id)} (${esc(p.timezone_id)})</option>`).join("");
+      }
+      const sm = document.getElementById("sync-master");
+      sm.innerHTML = PROFILES.map(p => `<option value="${esc(p.profile_id)}">${esc(p.name)}</option>`).join("");
+    }
+
+    function renderCards() {
+      const box = document.getElementById("cards-container");
+      if (!PROFILES.length) {
+        box.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+          <h3 style="margin-top:0;">还没有账号工作组</h3>
+          <p>点击右上角 <strong>「+ 新建账号工作组」</strong>，填入名称和一行代理即可开始使用。</p>
+        </div>`;
+        return;
+      }
+      box.innerHTML = PROFILES.map(p => {
+        const ws = WORKSPACES[p.profile_id] || {};
+        const anyRunning = ws.browser_running || ws.antigravity_running;
+        const proxyStr = p.proxy ? `${p.proxy.scheme}://${p.proxy.host}:${p.proxy.port}` : "直连 (Direct)";
+        const proxyLight = ws.shared_proxy_port
+          ? `<span class="badge badge-ok"><span class="dot"></span>共享代理 :${ws.shared_proxy_port}</span>`
+          : `<span class="badge badge-neutral"><span class="dot"></span>${p.proxy ? "代理待启动" : "直连"}</span>`;
+        const brLight = ws.browser_running
+          ? `<span class="badge badge-ok"><span class="dot"></span>浏览器 PID ${ws.browser_pid}</span>`
+          : `<span class="badge badge-neutral"><span class="dot"></span>浏览器未启</span>`;
+        const agLight = ws.antigravity_running
+          ? `<span class="badge badge-ok"><span class="dot"></span>Antigravity PID ${ws.antigravity_pid}</span>`
+          : `<span class="badge badge-neutral"><span class="dot"></span>Antigravity 未启</span>`;
+        const pid = esc(p.profile_id);
+        return `<article class="acct-card">
+          <div class="acct-head">
+            <div>
+              <h3 class="acct-title">${esc(p.name)}</h3>
+              <div class="acct-sub">代理：${esc(proxyStr)} · 内核：${p.kernel_choice === "camoufox-v2" ? "Camoufox V2" : "Edge 兼容"}</div>
+              ${p.workspace_path ? `<div class="acct-sub mono">目录：${esc(p.workspace_path)}</div>` : ""}
+              ${p.notes ? `<div class="acct-sub">备注：${esc(p.notes)}</div>` : ""}
+            </div>
+          </div>
+          <div class="lights">${proxyLight}${brLight}${agLight}</div>
+          <div class="main-btns">
+            <button class="btn-primary btn-lg span-2" onclick="startWorkspace('${pid}')">🚀 一键启动工作组（双开）</button>
+            <button class="btn-ok" onclick="openOAuthModal('${pid}','${esc(p.name)}')">🔗 粘贴授权链接登录</button>
+            <button class="${anyRunning ? "btn-danger" : ""}" ${anyRunning ? "" : "disabled"} onclick="stopWorkspace('${pid}')">⏹ 一键安全关闭</button>
+          </div>
+          <div class="sub-btns">
+            <button class="btn-sm" onclick="startSingleBrowser('${pid}')">仅开浏览器</button>
+            <button class="btn-sm" onclick="startSingleAg('${pid}')">仅开 Antigravity</button>
+            <button class="btn-sm" onclick="openEditModal('${pid}')">编辑</button>
+            <button class="btn-sm" onclick="openCookieModal('${pid}','${esc(p.name)}')">Cookie</button>
+            <button class="btn-sm" onclick="cloneOne('${pid}','${esc(p.name)}')">克隆</button>
+            ${anyRunning ? `<button class="btn-sm btn-panic" onclick="forceKillWorkspace('${pid}')">卡死强关</button>` : `<button class="btn-sm btn-danger" onclick="deleteOne('${pid}')">删除</button>`}
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+    async function startWorkspace(id) {
+      toast("正在校验代理并双开浏览器 + Antigravity...");
+      try {
+        await api(`/api/profiles/${encodeURIComponent(id)}/workspace/start`, { method: "POST" });
+        toast("工作组已双开就绪，共享同一条独享代理");
+      } catch (e) { toast("启动失败：" + e.message, true); }
+      loadProfiles();
+    }
+
+    async function stopWorkspace(id) {
+      toast("正在安全关闭工作组...");
+      try {
+        await api(`/api/profiles/${encodeURIComponent(id)}/workspace/stop`, { method: "POST" });
+        toast("工作组已全部安全关闭，代理端口已释放");
+      } catch (e) { toast("关闭异常（可尝试“卡死强关”）：" + e.message, true); }
+      loadProfiles();
+    }
+
+    async function forceKillWorkspace(id) {
+      try {
+        await api(`/api/profiles/${encodeURIComponent(id)}/workspace/force-kill`, { method: "POST" });
+        toast("已强关该工作组全部隔离进程");
+      } catch (e) { toast("强关失败：" + e.message, true); }
+      loadProfiles();
+    }
+
+    async function startSingleBrowser(id) {
+      try {
+        await api(`/api/profiles/${encodeURIComponent(id)}/start`, { method: "POST", body: "{}" });
+        toast("专属浏览器已启动");
+      } catch (e) { toast("启动失败：" + e.message, true); }
+      loadProfiles();
+    }
+
+    async function startSingleAg(id) {
+      try {
+        await api(`/api/profiles/${encodeURIComponent(id)}/antigravity/start`, { method: "POST" });
+        toast("专属 Antigravity 已启动");
+      } catch (e) { toast("启动失败：" + e.message, true); }
+      loadProfiles();
+    }
+
+    function openOAuthModal(id, name) {
+      OAUTH_PROFILE_ID = id;
+      document.getElementById("oauth-title").textContent = `粘贴授权链接登录 · ${name}`;
+      document.getElementById("oauth-url-input").value = "";
+      document.getElementById("oauth-msg").style.display = "none";
+      document.getElementById("oauth-bg").classList.add("open");
+    }
+    function closeOAuthModal() { document.getElementById("oauth-bg").classList.remove("open"); }
+
+    async function pasteFromClipboard() {
+      try {
+        const txt = await navigator.clipboard.readText();
+        document.getElementById("oauth-url-input").value = txt || "";
+      } catch (e) { toast("浏览器未授权自动读剪贴板，请直接 Ctrl+V 粘贴", true); }
+    }
+
+    async function submitOpenUrl() {
+      const url = document.getElementById("oauth-url-input").value.trim();
+      const box = document.getElementById("oauth-msg");
+      try {
+        await api(`/api/profiles/${encodeURIComponent(OAUTH_PROFILE_ID)}/open-url`, {
+          method: "POST", body: JSON.stringify({ url })
+        });
+        toast("已在专属浏览器中打开授权页面");
+        closeOAuthModal();
+        loadProfiles();
+      } catch (e) {
+        box.className = "msg-box badge-danger";
+        box.style.display = "block";
+        box.textContent = e.message;
+      }
+    }
+
+    function openQuickCreateModal() {
+      PARSED_PROXY = null;
+      document.getElementById("modal-title").textContent = "新建账号工作组";
+      document.getElementById("edit-id").value = "";
+      document.getElementById("f-name").value = "";
+      document.getElementById("f-proxy-line").value = "";
+      document.getElementById("f-workspace").value = "";
+      document.getElementById("f-notes").value = "";
+      document.getElementById("f-group").value = "默认分组";
+      document.getElementById("f-url").value = "about:blank";
+      document.getElementById("f-kernel").value = "edge-compat";
+      document.getElementById("f-autogeo").checked = true;
+      document.getElementById("proxy-test-msg").style.display = "none";
+      document.getElementById("save-err-msg").style.display = "none";
+      document.getElementById("create-bg").classList.add("open");
+    }
+
+    function openEditModal(id) {
+      const p = PROFILES.find(x => x.profile_id === id);
+      if (!p) return;
+      PARSED_PROXY = p.proxy || null;
+      document.getElementById("modal-title").textContent = "编辑账号工作组 · " + p.name;
+      document.getElementById("edit-id").value = p.profile_id;
+      document.getElementById("f-name").value = p.name;
+      document.getElementById("f-proxy-line").value = p.proxy
+        ? `${p.proxy.scheme}://${p.proxy.username ? p.proxy.username + ":***@" : ""}${p.proxy.host}:${p.proxy.port}`
+        : "";
+      document.getElementById("f-workspace").value = p.workspace_path || "";
+      document.getElementById("f-notes").value = p.notes || "";
+      document.getElementById("f-group").value = p.group_name || "默认分组";
+      document.getElementById("f-url").value = (p.startup_urls || ["about:blank"])[0] || "about:blank";
+      document.getElementById("f-kernel").value = p.kernel_choice || "edge-compat";
+      document.getElementById("f-autogeo").checked = !!p.auto_geo_align;
+      document.getElementById("proxy-test-msg").style.display = "none";
+      document.getElementById("save-err-msg").style.display = "none";
+      document.getElementById("create-bg").classList.add("open");
+    }
+    function closeCreateModal() { document.getElementById("create-bg").classList.remove("open"); }
+
+    async function parseAndTestProxyLine() {
+      const line = document.getElementById("f-proxy-line").value.trim();
+      const box = document.getElementById("proxy-test-msg");
+      box.style.display = "block";
+      box.className = "msg-box badge-neutral";
+      box.textContent = "正在解析并实机测速代理...";
+      try {
+        const res = await api("/api/proxy/parse-and-test", {
+          method: "POST", body: JSON.stringify({ proxy_line: line, test_preflight: true })
+        });
+        PARSED_PROXY = res.proxy && res.proxy.scheme !== "direct" ? res.proxy : null;
+        // Note: backend keeps real password when saving if user pasted proxy_line with password?
+        // We store raw line check on save too if unchanged!
+        box.className = "msg-box badge-ok";
+        const pf = res.preflight;
+        const geo = res.geo;
+        box.textContent = pf
+          ? `代理通畅 (${pf.latency_ms}ms) · 出口 IP=${pf.egress_ip || "未知"}${geo ? ` · 地区=${geo.country_name || geo.country_code} (${geo.timezone_id})` : ""}`
+          : "已设置为直连 (Direct)";
+      } catch (e) {
+        box.className = "msg-box badge-danger";
+        box.textContent = "代理不可用：" + e.message;
+      }
+    }
+
+    async function saveQuickProfile() {
+      const editId = document.getElementById("edit-id").value;
+      const errBox = document.getElementById("save-err-msg");
+      errBox.style.display = "none";
+      const line = document.getElementById("f-proxy-line").value.trim();
+      let proxyObj = PARSED_PROXY;
+      try {
+        if (line && (!editId || !line.includes(":***@"))) {
+          const parsed = await api("/api/proxy/parse-and-test", {
+            method: "POST", body: JSON.stringify({ proxy_line: line, test_preflight: false })
+          });
+          // parse-and-test redacts password in response; pass proxy_line or construct?
+          // Wait: let's parse client-side? NO, let's build from line cleanly so password isn't lost!
+          proxyObj = buildProxyFromLineClient(line);
+        } else if (!line) {
+          proxyObj = null;
+        }
+        const payload = {
+          name: document.getElementById("f-name").value.trim(),
+          group_name: document.getElementById("f-group").value.trim() || "默认分组",
+          notes: document.getElementById("f-notes").value,
+          startup_urls: [document.getElementById("f-url").value.trim() || "about:blank"],
+          workspace_path: document.getElementById("f-workspace").value.trim() || null,
+          proxy: proxyObj,
+          auto_geo_align: document.getElementById("f-autogeo").checked,
+          kernel_choice: document.getElementById("f-kernel").value,
+          fingerprint_preset_idx: Number(document.getElementById("f-preset").value || 0)
+        };
+        if (editId) {
+          await api(`/api/profiles/${encodeURIComponent(editId)}`, {
+            method: "PUT",
+            body: JSON.stringify({ ...payload, workspace_path: payload.workspace_path })
+          });
+          toast("工作组已更新");
+        } else {
+          await api("/api/profiles", { method: "POST", body: JSON.stringify(payload) });
+          toast("新工作组创建成功");
+        }
+        closeCreateModal();
+        loadProfiles();
+      } catch (e) {
+        errBox.style.display = "block";
+        errBox.textContent = "保存失败：" + e.message;
+      }
+    }
+
+    function buildProxyFromLineClient(raw) {
+      const s = raw.trim();
+      if (!s || s === "直连" || s.toLowerCase() === "direct") return null;
+      let scheme = "http", rest = s;
+      if (s.startsWith("http://")) { scheme = "http"; rest = s.slice(7); }
+      else if (s.startsWith("https://")) { scheme = "https"; rest = s.slice(8); }
+      else if (s.startsWith("socks5h://")) { scheme = "socks5"; rest = s.slice(10); }
+      else if (s.startsWith("socks5://")) { scheme = "socks5"; rest = s.slice(9); }
+      rest = rest.replace(/\/+$/, "");
+      if (rest.includes("@")) {
+        const idx = rest.lastIndexOf("@");
+        const auth = rest.slice(0, idx), hp = rest.slice(idx + 1);
+        const c = auth.indexOf(":");
+        const u = c >= 0 ? auth.slice(0, c) : auth;
+        const p = c >= 0 ? auth.slice(c + 1) : null;
+        const hc = hp.lastIndexOf(":");
+        return { scheme, host: hp.slice(0, hc), port: Number(hp.slice(hc + 1)), username: u || null, password: p || null, fail_closed: true, remote_dns: true, probe_url: null };
+      }
+      const parts = rest.split(":");
+      if (parts.length === 4) {
+        return { scheme, host: parts[0], port: Number(parts[1]), username: parts[2] || null, password: parts[3] || null, fail_closed: true, remote_dns: true, probe_url: null };
+      }
+      const hc = rest.lastIndexOf(":");
+      return { scheme, host: rest.slice(0, hc), port: Number(rest.slice(hc + 1)), username: null, password: null, fail_closed: true, remote_dns: true, probe_url: null };
+    }
+
+    async function cloneOne(id, name) {
+      try {
+        await api(`/api/profiles/${encodeURIComponent(id)}/clone`, {
+          method: "POST", body: JSON.stringify({ new_name: name + " (独立克隆)", copy_user_data: true })
+        });
+        toast("已克隆独立副本（Antigravity 目录已隔离重置）");
+        loadProfiles();
+      } catch (e) { toast("克隆失败：" + e.message, true); }
+    }
+
+    async function deleteOne(id) {
+      if (!confirm("确定永久删除该工作组及本地隔离数据？")) return;
+      try {
+        await api(`/api/profiles/${encodeURIComponent(id)}`, { method: "DELETE" });
+        toast("已删除");
+        loadProfiles();
+      } catch (e) { toast("删除失败：" + e.message, true); }
+    }
+
+    function toggleAdvPanel() {
+      const p = document.getElementById("adv-panel");
+      p.classList.toggle("open");
+      if (p.classList.contains("open")) refreshDiagnostics();
+    }
+
+    async function refreshDiagnostics() {
+      try {
+        const [diag, ks] = await Promise.all([api("/api/diagnostics"), api("/api/kernels/status")]);
+        document.getElementById("diag-pre").textContent = JSON.stringify(diag, null, 2);
+        document.getElementById("kernel-detail-box").textContent = JSON.stringify(ks, null, 2);
+      } catch (e) { toast("诊断加载失败：" + e.message, true); }
+    }
+
+    async function verifyCustomAntigravity() {
+      const p = document.getElementById("ag-custom-path").value.trim();
+      const box = document.getElementById("ag-verify-msg");
+      box.style.display = "block";
+      try {
+        const res = await api("/api/companion/verify", { method: "POST", body: JSON.stringify({ binary_path: p }) });
+        box.className = "msg-box badge-ok";
+        box.textContent = "已校验并应用：" + res.antigravity.detail;
+        loadProfiles();
+      } catch (e) {
+        box.className = "msg-box badge-danger";
+        box.textContent = e.message;
+      }
+    }
+
+    async function recoverAll() {
+      try {
+        const res = await api("/api/profiles/recover", { method: "POST" });
+        toast("恢复完成，清理残余锁：" + (res.recovery.stale_locks_drained || []).length);
+        loadProfiles();
+      } catch (e) { toast(e.message, true); }
+    }
+
+    async function startSyncFromAdv() {
+      const m = document.getElementById("sync-master").value;
+      const fs = PROFILES.map(p => p.profile_id).filter(id => id !== m);
+      try {
+        await api("/api/sync/start", { method: "POST", body: JSON.stringify({ master_profile_id: m, follower_profile_ids: fs }) });
+        toast("窗口同步已开启");
+      } catch (e) { toast(e.message, true); }
+    }
+    async function stopSync() {
+      await api("/api/sync/stop", { method: "POST" });
+      toast("窗口同步已停止");
+    }
+
+    async function openCookieModal(id, name) {
+      COOKIE_PROFILE_ID = id;
+      document.getElementById("cookie-title").textContent = "Cookie 管理 · " + name;
+      document.getElementById("cookie-bg").classList.add("open");
+      doExportCookies();
+    }
+    function closeCookieModal() { document.getElementById("cookie-bg").classList.remove("open"); }
+    async function doExportCookies() {
+      const fmt = document.getElementById("cookie-fmt").value;
+      try {
+        const res = await api(`/api/profiles/${encodeURIComponent(COOKIE_PROFILE_ID)}/cookies/export?format=${fmt}`);
+        document.getElementById("cookie-text").value = res.text || "";
+        document.getElementById("cookie-probe-box").textContent = JSON.stringify(res.probe || {}, null, 2);
+      } catch (e) { toast(e.message, true); }
+    }
+    async function doImportCookies() {
+      const fmt = document.getElementById("cookie-fmt").value;
+      const payload = document.getElementById("cookie-text").value;
+      try {
+        const res = await api(`/api/profiles/${encodeURIComponent(COOKIE_PROFILE_ID)}/cookies/import`, {
+          method: "POST", body: JSON.stringify({ format: fmt, payload })
+        });
+        toast(`已导入 ${res.imported_count} 条 Cookie`);
+      } catch (e) { toast(e.message, true); }
+    }
+
+    function openBackupModal() { document.getElementById("backup-bg").classList.add("open"); }
+    function closeBackupModal() { document.getElementById("backup-bg").classList.remove("open"); }
+    async function doExportBackup() {
+      const pass = document.getElementById("bak-pass").value;
+      const box = document.getElementById("bak-msg");
+      box.style.display = "block";
+      try {
+        const res = await api("/api/backup/export", { method: "POST", body: JSON.stringify({ profile_ids: [], passphrase: pass, include_user_data_snapshot: true, return_base64: true }) });
+        if (res.file_base64) {
+          const bin = atob(res.file_base64), arr = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([arr]));
+          a.download = "jjh-backup-" + Date.now() + ".jjhbak";
+          a.click();
+        }
+        box.className = "msg-box badge-ok";
+        box.textContent = "导出成功：" + res.report.sha256;
+      } catch (e) { box.className = "msg-box badge-danger"; box.textContent = e.message; }
+    }
+    async function doImportBackup() {
+      const f = document.getElementById("bak-file").files[0];
+      const pass = document.getElementById("bak-pass").value;
+      if (!f) return toast("请选择 .jjhbak 文件", true);
+      const b64 = btoa(String.fromCharCode(...new Uint8Array(await f.arrayBuffer())));
+      const box = document.getElementById("bak-msg");
+      box.style.display = "block";
+      try {
+        const res = await api("/api/backup/import", { method: "POST", body: JSON.stringify({ passphrase: pass, data_base64: b64, overwrite_existing: true }) });
+        box.className = "msg-box badge-ok";
+        box.textContent = "导入成功：" + JSON.stringify(res.report);
+        loadProfiles();
+      } catch (e) { box.className = "msg-box badge-danger"; box.textContent = e.message; }
+    }
+
+    function openAddonModal() { document.getElementById("addon-bg").classList.add("open"); refreshAddons(); }
+    function closeAddonModal() { document.getElementById("addon-bg").classList.remove("open"); }
+    async function refreshAddons() {
+      const res = await api("/api/addons");
+      document.getElementById("addon-list").textContent = JSON.stringify(res.addons || [], null, 2);
+    }
+    async function uploadAddon() {
+      const f = document.getElementById("addon-file").files[0];
+      if (!f) return;
+      const b64 = btoa(String.fromCharCode(...new Uint8Array(await f.arrayBuffer())));
+      await api("/api/addons/install", { method: "POST", body: JSON.stringify({ file_name: f.name, data_base64: b64 }) });
+      toast("扩展安装成功");
+      refreshAddons();
+    }
+
+    loadProfiles();
+    setInterval(loadProfiles, 6000);
+  </script>
+</body>
+</html>

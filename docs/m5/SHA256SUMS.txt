@@ -1,0 +1,7 @@
+5c2f34bbc0d456ea04eaf5af2f225bcb57e5124fd13163f083f2d11b8c6d561d  docs/m5/evidence/build.log
+a7584cc6daf266dca67c449c1503559d22006b64147554d648dd83a75892bcce  docs/m5/evidence/cargo-test.log
+18f33ce391f9db0a5fa2755ae321b93d88fd1eddbf348bb21eb45f246da23ead  docs/m5/evidence/clippy.log
+b4f628ff50c26c49ab2eb04d834243941e8eaf312b94219e599c04ade3b7f5f2  docs/m5/evidence/deps-fetch.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  docs/m5/evidence/fmt-check.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  docs/m5/evidence/fmt.log
+8365e73a13fef0b6ee58946c1250c35bb359e7fa5f4581536da4dff42db9a5b5  docs/m5/M5-Report.md

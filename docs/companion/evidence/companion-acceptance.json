@@ -1,0 +1,132 @@
+﻿{
+    "suite":  "companion-antigravity-acceptance",
+    "ok":  true,
+    "timestamp_utc":  "2026-11-19T12:16:33.8087311Z",
+    "results":  {
+                    "ui_and_auth":  {
+                                        "ui_ok":  true,
+                                        "unauth_status":  401
+                                    },
+                    "companion_discover":  {
+                                               "binary_path":  "D:\\devtools\\Antigravity\\Antigravity.exe",
+                                               "company_name":  "Google",
+                                               "detail":  "æ¬å°æªç­¾åçæ¬ (NotSigned)ï¼å·²æ ProductName=Antigravity + SHA-256 éå® (946AA7EBE4C3A82069423CEBF849B1E8FC0B3FB7A58A5A2CC264F44C46A422E0)",
+                                               "discovery_source":  "default_d_devtools",
+                                               "installed":  true,
+                                               "product_name":  "Antigravity",
+                                               "sha256":  "946AA7EBE4C3A82069423CEBF849B1E8FC0B3FB7A58A5A2CC264F44C46A422E0",
+                                               "signature_valid":  false,
+                                               "signer_subject":  null,
+                                               "trust_mode":  "local_binary_pinned",
+                                               "trust_verified":  true,
+                                               "version":  "2.29.0.0"
+                                           },
+                    "companion_ab":  {
+                                         "profile_b_gemini_files_count":  3,
+                                         "profile_b_gemini_sample":  [
+                                                                         ".gemini\\antigravity",
+                                                                         ".gemini\\antigravity-backup",
+                                                                         ".gemini\\antigravity-ide"
+                                                                     ],
+                                         "shared_proxy_released_when_both_stopped":  true,
+                                         "profile_a_gemini_sample":  [
+                                                                         ".gemini\\antigravity",
+                                                                         ".gemini\\antigravity-backup",
+                                                                         ".gemini\\antigravity-ide"
+                                                                     ],
+                                         "ws_b":  {
+                                                      "antigravity_pid":  51600,
+                                                      "antigravity_running":  true,
+                                                      "browser_pid":  46332,
+                                                      "browser_running":  true,
+                                                      "companion":  {
+                                                                        "binary_path":  "D:\\devtools\\Antigravity\\Antigravity.exe",
+                                                                        "companion_dir":  "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\docs\\companion\\evidence\\_acc_work\\data\\profiles\\acct-b\\companions\\antigravity",
+                                                                        "extensions_dir":  "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\docs\\companion\\evidence\\_acc_work\\data\\profiles\\acct-b\\companions\\antigravity\\extensions",
+                                                                        "home_dir":  "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\docs\\companion\\evidence\\_acc_work\\data\\profiles\\acct-b\\companions\\antigravity\\home",
+                                                                        "job_pids":  [
+                                                                                         51600,
+                                                                                         63404,
+                                                                                         38716
+                                                                                     ],
+                                                                        "lock_held":  true,
+                                                                        "profile_id":  "acct-b",
+                                                                        "proxy_local_port":  56704,
+                                                                        "proxy_summary":  "Http 127.0.0.1:58655 (noauth)",
+                                                                        "root_pid":  51600,
+                                                                        "running":  true,
+                                                                        "trust_mode":  "local_binary_pinned",
+                                                                        "user_data_dir":  "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\docs\\companion\\evidence\\_acc_work\\data\\profiles\\acct-b\\companions\\antigravity\\user-data"
+                                                                    },
+                                                      "profile_id":  "acct-b",
+                                                      "shared_proxy_port":  56704,
+                                                      "shared_proxy_summary":  "Http 127.0.0.1:58655 (noauth)"
+                                                  },
+                                         "rust_toolchain_in_iso_home_ok":  true,
+                                         "shared_proxy_kept_when_only_ag_stopped":  true,
+                                         "force_kill_clean":  true,
+                                         "open_url_ok":  true,
+                                         "stub_a_hits":  51,
+                                         "ws_a":  {
+                                                      "antigravity_pid":  57936,
+                                                      "antigravity_running":  true,
+                                                      "browser_pid":  64280,
+                                                      "browser_running":  true,
+                                                      "companion":  {
+                                                                        "binary_path":  "D:\\devtools\\Antigravity\\Antigravity.exe",
+                                                                        "companion_dir":  "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\docs\\companion\\evidence\\_acc_work\\data\\profiles\\acct-a\\companions\\antigravity",
+                                                                        "extensions_dir":  "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\docs\\companion\\evidence\\_acc_work\\data\\profiles\\acct-a\\companions\\antigravity\\extensions",
+                                                                        "home_dir":  "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\docs\\companion\\evidence\\_acc_work\\data\\profiles\\acct-a\\companions\\antigravity\\home",
+                                                                        "job_pids":  [
+                                                                                         57936,
+                                                                                         64544,
+                                                                                         22176,
+                                                                                         33064
+                                                                                     ],
+                                                                        "lock_held":  true,
+                                                                        "profile_id":  "acct-a",
+                                                                        "proxy_local_port":  50246,
+                                                                        "proxy_summary":  "Http 127.0.0.1:58654 (noauth)",
+                                                                        "root_pid":  57936,
+                                                                        "running":  true,
+                                                                        "trust_mode":  "local_binary_pinned",
+                                                                        "user_data_dir":  "D:\\Codex\\Workspace\\jjh-browser-v1-m1\\docs\\companion\\evidence\\_acc_work\\data\\profiles\\acct-a\\companions\\antigravity\\user-data"
+                                                                    },
+                                                      "profile_id":  "acct-a",
+                                                      "shared_proxy_port":  50246,
+                                                      "shared_proxy_summary":  "Http 127.0.0.1:58654 (noauth)"
+                                                  },
+                                         "force_kill_ms":  105,
+                                         "rust_toolchain_output":  "cargo 1.100.0 (3acc79c0c 2026-11-05)\nrustc 1.100.0 (0ef1bc386 2026-11-09)",
+                                         "stub_b_hits":  30,
+                                         "shared_proxy_diff_ok":  true,
+                                         "delete_after_kill_ok":  true,
+                                         "cmd_secret_leak":  false,
+                                         "iso_dirs_ok":  true,
+                                         "delete_running_status":  409,
+                                         "profile_a_gemini_files_count":  3
+                                     },
+                    "hygiene":  {
+                                    "host_gemini_added":  [
+
+                                                          ],
+                                    "host_antigravity_unchanged":  true,
+                                    "host_gemini_unchanged":  true,
+                                    "before_host_antigravity_count":  8,
+                                    "host_active_session_ignored":  [
+                                                                        "antigravity\\agyhub_summaries_proto.pb",
+                                                                        "antigravity\\brain\\a158180e-d987-4f78-8489-f7cf99ca0615\\.system_generated\\logs\\chunks\\transcript\\00000003.jsonl",
+                                                                        "antigravity\\brain\\a158180e-d987-4f78-8489-f7cf99ca0615\\.system_generated\\logs\\chunks\\transcript_full\\00000006.jsonl",
+                                                                        "antigravity\\brain\\a158180e-d987-4f78-8489-f7cf99ca0615\\.system_generated\\logs\\transcript.jsonl",
+                                                                        "antigravity\\brain\\a158180e-d987-4f78-8489-f7cf99ca0615\\.system_generated\\logs\\transcript_full.jsonl",
+                                                                        "antigravity\\brain\\a158180e-d987-4f78-8489-f7cf99ca0615\\.system_generated\\tasks\\task-169.log"
+                                                                    ],
+                                    "host_gemini_ide_unchanged":  true,
+                                    "after_host_antigravity_count":  8,
+                                    "stray_jjh_procs":  0,
+                                    "host_gemini_modified":  [
+
+                                                             ]
+                                }
+                }
+}

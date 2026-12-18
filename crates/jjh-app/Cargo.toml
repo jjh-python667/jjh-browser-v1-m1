@@ -1,0 +1,34 @@
+[package]
+name = "jjh-app"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "jjh-app"
+path = "src/main.rs"
+
+[[bin]]
+name = "jjh-v15-runner"
+path = "src/bin/jjh_v15_runner.rs"
+
+[[bin]]
+name = "jjh-v2-runner"
+path = "src/bin/jjh_v2_runner.rs"
+
+[dependencies]
+axum = { version = "0.7", default-features = false, features = ["http1", "json", "tokio", "query"] }
+jjh-backup = { path = "../jjh-backup" }
+jjh-daemon = { path = "../jjh-daemon" }
+jjh-domain = { path = "../jjh-domain" }
+jjh-fingerprint = { path = "../jjh-fingerprint" }
+jjh-kernel = { path = "../jjh-kernel" }
+jjh-platform-win = { path = "../jjh-platform-win" }
+jjh-profile = { path = "../jjh-profile" }
+jjh-proxy = { path = "../jjh-proxy" }
+jjh-sync = { path = "../jjh-sync" }
+rust-embed = "8"
+serde.workspace = true
+serde_json.workspace = true
+tokio = { version = "1", default-features = false, features = ["rt-multi-thread", "macros", "net", "signal", "sync"] }
+windows-sys.workspace = true
+zip.workspace = true

@@ -1,0 +1,24 @@
+[package]
+name = "jjh-daemon"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "jjh-daemon"
+path = "src/main.rs"
+
+[[bin]]
+name = "jjh-m1-runner"
+path = "src/bin/jjh_m1_runner.rs"
+
+[dependencies]
+jjh-domain = { path = "../jjh-domain" }
+jjh-platform-win = { path = "../jjh-platform-win" }
+jjh-network = { path = "../jjh-network" }
+jjh-proxy = { path = "../jjh-proxy" }
+jjh-fingerprint = { path = "../jjh-fingerprint" }
+jjh-kernel = { path = "../jjh-kernel" }
+jjh-storage = { path = "../jjh-storage" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true

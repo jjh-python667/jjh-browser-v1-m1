@@ -1,0 +1,29 @@
+{
+  "discovered": [
+    {
+      "company_name": "Microsoft Corporation",
+      "kind": "MicrosoftEdge",
+      "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "product_name": "Microsoft Edge",
+      "sha256": "2497874639116D8EDC3DE34B3FD83F72FA099112A5D2A426E1F08FCF39A99612",
+      "signature_valid": true,
+      "signer_subject": "Microsoft Corporation",
+      "trust_status": 0,
+      "version": "157.0.4341.60"
+    },
+    {
+      "company_name": "The Chromium Authors",
+      "kind": "ThirdPartyChromiumFork",
+      "path": "D:\\指纹浏览器\\NexBrowser-kernels\\154\\chrome.exe",
+      "product_name": "Chromium",
+      "sha256": "9B0DD9D2A24E03A42B2D3622DE6346774B493D9AB748F9EC8A016F7D47B0767C",
+      "signature_valid": false,
+      "signer_subject": null,
+      "trust_status": -2146762496,
+      "version": "154.0.8037.57"
+    }
+  ],
+  "edge_compat_target_ok": true,
+  "official_error": "[BrowserNotInstalled] official Google Chrome / upstream Chromium not installed or failed publisher signature trust check (refusing unsigned/spoofed substitution)",
+  "official_target_ok": false
+}

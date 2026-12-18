@@ -1,0 +1,60 @@
+at=2026-11-29 13:41:51 Asia/Shanghai (UTC+8)
+
+count=12
+PID=40560 PPID=49892 role=no-ud-flag type=MAIN? ud= name=Antigravity.exe
+PID=49008 PPID=40560 role=host type=utility ud=<USERPROFILE>\AppData\Roaming\Antigravity name=Antigravity.exe
+PID=33808 PPID=40560 role=host type=renderer ud=<USERPROFILE>\AppData\Roaming\Antigravity name=Antigravity.exe
+PID=52368 PPID=40560 role=host type=gpu-process ud=<USERPROFILE>\AppData\Roaming\Antigravity name=Antigravity.exe
+PID=38572 PPID=36680 role=A type=MAIN? ud=D:\Codex\Workspace\jjh-browser-v1-m1\data\host-dualopen-20261129\A\user-data name=Antigravity.exe
+PID=50352 PPID=36680 role=B type=MAIN? ud=D:\Codex\Workspace\jjh-browser-v1-m1\data\host-dualopen-20261129\B\user-data name=Antigravity.exe
+PID=50272 PPID=38572 role=A type=utility ud=D:\Codex\Workspace\jjh-browser-v1-m1\data\host-dualopen-20261129\A\user-data name=Antigravity.exe
+PID=38880 PPID=50352 role=B type=utility ud=D:\Codex\Workspace\jjh-browser-v1-m1\data\host-dualopen-20261129\B\user-data name=Antigravity.exe
+PID=46252 PPID=38572 role=A type=renderer ud=D:\Codex\Workspace\jjh-browser-v1-m1\data\host-dualopen-20261129\A\user-data name=Antigravity.exe
+PID=43664 PPID=50352 role=B type=renderer ud=D:\Codex\Workspace\jjh-browser-v1-m1\data\host-dualopen-20261129\B\user-data name=Antigravity.exe
+PID=50748 PPID=38572 role=A type=gpu-process ud=D:\Codex\Workspace\jjh-browser-v1-m1\data\host-dualopen-20261129\A\user-data name=Antigravity.exe
+PID=47792 PPID=50352 role=B type=gpu-process ud=D:\Codex\Workspace\jjh-browser-v1-m1\data\host-dualopen-20261129\B\user-data name=Antigravity.exe
+
+==== HOST : <USERPROFILE>\AppData\Roaming\Antigravity ====
+LastWrite=2026-11-29 13:39:04
+lockfile len=0 mtime=2026-11-29 13:38:54
+Lockfile len=0 mtime=2026-11-29 13:38:54
+SingletonLock MISSING
+logs\main.log len=105944 mtime=2026-11-29 13:38:54
+logs\language_server.log len=5726 mtime=2026-11-29 13:38:55
+app_storage.json len=8012 mtime=2026-11-28 20:31:17
+DevToolsActivePort len=60 mtime=2026-11-28 20:31:04
+
+==== A : D:\Codex\Workspace\jjh-browser-v1-m1\data\host-dualopen-20261129\A\user-data ====
+LastWrite=2026-11-29 13:39:36
+lockfile len=0 mtime=2026-11-29 13:39:26
+Lockfile len=0 mtime=2026-11-29 13:39:26
+SingletonLock MISSING
+logs\main.log len=443 mtime=2026-11-29 13:39:27
+logs\language_server.log len=5726 mtime=2026-11-29 13:39:27
+app_storage.json len=40 mtime=2026-11-29 13:39:27
+DevToolsActivePort MISSING
+
+==== B : D:\Codex\Workspace\jjh-browser-v1-m1\data\host-dualopen-20261129\B\user-data ====
+LastWrite=2026-11-29 13:39:37
+lockfile len=0 mtime=2026-11-29 13:39:26
+Lockfile len=0 mtime=2026-11-29 13:39:26
+SingletonLock MISSING
+logs\main.log len=443 mtime=2026-11-29 13:39:27
+logs\language_server.log len=5726 mtime=2026-11-29 13:39:27
+app_storage.json len=40 mtime=2026-11-29 13:39:27
+DevToolsActivePort MISSING
+
+==== 0x20 / process_singleton hits ====
+hitCount=0
+
+==== evidence dir ====
+00-before-any.json len=4399 mtime=2026-11-29 13:39:15
+01-host-open.json len=4399 mtime=2026-11-29 13:39:26
+A-stderr.log len=0 mtime=2026-11-29 13:39:26
+A-stdout.log len=0 mtime=2026-11-29 13:39:26
+B-stderr.log len=0 mtime=2026-11-29 13:39:26
+B-stdout.log len=0 mtime=2026-11-29 13:39:26
+host-stderr.log len=0 mtime=2026-11-29 13:38:54
+host-stdout.log len=0 mtime=2026-11-29 13:38:54
+
+==== powershell related to this test ====

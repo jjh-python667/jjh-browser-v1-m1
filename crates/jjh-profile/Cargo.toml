@@ -1,0 +1,23 @@
+[package]
+name = "jjh-profile"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "jjh-m4-runner"
+path = "src/bin/jjh_m4_runner.rs"
+
+[dependencies]
+aes-gcm.workspace = true
+jjh-daemon = { path = "../jjh-daemon" }
+jjh-domain = { path = "../jjh-domain" }
+jjh-fingerprint = { path = "../jjh-fingerprint" }
+jjh-kernel = { path = "../jjh-kernel" }
+jjh-platform-win = { path = "../jjh-platform-win" }
+jjh-proxy = { path = "../jjh-proxy" }
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+windows-sys.workspace = true
+zip.workspace = true
